@@ -922,7 +922,7 @@ function localStore(note) {
 buildList(); render();
 (async () => {
   const db = window.claude && window.claude.use ? await window.claude.use("db") : null;
-  if (!db) { store = localStore(OFFLINE ? "Sessions are saved on this phone. Use "Send sessions to online log" at the bottom to copy them to your online log." : "Saved on this device only, because the online log isn't available here."); return; }
+  if (!db) { store = localStore(OFFLINE ? "Sessions are saved on this phone. Use the “Send sessions to online log” button at the bottom to copy them to your online log." : "Saved on this device only, because the online log isn't available here."); return; }
   const col = db.collection("log");
   store = {
     add: async r => { const id = `${r.date}-${Date.now().toString(36)}`; await col.doc(id).set(r); },
